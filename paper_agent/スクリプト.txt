@@ -1,0 +1,49 @@
+以下の構成でADKエージェントを作成したい
+/Users/teshigawaraosamutaira/Desktop/paper_agent　に作成してください
+必要であれば、法規の構成は無視してOKです
+
+paper_agent/     
+├── paper_create/                    ← エージェント本体
+│   ├── agent.py                          ← エージェント定義
+│   ├── deploy.py                         ← Vertex AIへのデプロイスクリプト
+│   ├── tools/← エージェントツール
+│   |    ├──Literature_survey.py　←最新の学術情報を自動取得,構造化されたファイル生成,引用形式の自動生成
+│   |    ├──writing_paper.py　←適切な論文形式で自動執筆,セクション間の整合性確保
+│   |    ├──AI_improvement.py　← AI による包括的な文章改善,複数セクションの効率的管理,学術基準に準拠した最終調整
+|   |    └──join.py
+│   ├── prompt.py                         ← プロンプト定義
+│   └── settings.py                       ← 設定                 ← デプロイスクリプト
+├── README.md                ← 5分でできるセットアップガイド
+
+
+概要は以下です
+1.Literature_surveyは文献調査と情報収集を行うツールです。
+最新の学術情報を自動取得,構造化されたファイル生成,引用形式の自動生成を行う
+論文データのため信頼出来るソースから情報収集を行うのが望ましい
+プロンプト例:最新の気候変動の経済的影響に関する研究をまとめて、climate_studies_2024.md ファイルに整理してください
+
+2.writing_paperは論文の構造化と執筆を行うツールです。適切な論文形式で自動執筆,セクション間の整合性確保をおこないます。
+💬 プロンプト例:
+気候変動の経済的影響に関する学術論文のアウトラインを作成してください。
+以下の構成で：
+1. Abstract（150語）
+2. Introduction（背景、研究目的、仮説）
+3. Literature Review
+4. Methodology
+5. Results and Discussion
+6. Conclusion
+7. References
+
+3.AI_improvementは 論文の改善と仕上げを行うツールです。AI による包括的な文章改善,複数セクションの効率的管理,学術基準に準拠した最終調整を行います。
+最終的にはPDFの出力を行います。
+💬 プロンプト例:
+drafts/introduction.mdを読み込んで、以下の観点で改善してください：
+1. 学術的な文体の一貫性
+2. 論理的な流れ
+3. 引用の適切性
+4. 文法とスタイル
+
+基本的には１〜３のフローを自動で処理してもらいたいです
+
+use context7
+use desktop commander

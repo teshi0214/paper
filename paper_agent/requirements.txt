@@ -1,0 +1,14 @@
+# ADK エージェント開発用パッケージ
+google-adk>=1.0.0
+
+# Google Cloud関連（Agent Engine デプロイ用）
+google-cloud-aiplatform[adk,agent_engines]>=1.111
+google-auth>=2.23.0
+
+# 基本的なユーティリティ
+python-dotenv>=1.0.0
+
+# PDF生成（オプション）
+# pypdf2>=3.0.0
+# reportlab>=4.0.0
+# markdown>=3.5.0
